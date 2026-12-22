@@ -1,0 +1,308 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+
+.sm {
+  .sm-title {
+    font-size: 2.6rem;
+    background: linear-gradient(90deg, $accent, $dare, $fun);
+    background-clip: text;
+    color: transparent;
+    animation: sm-wobble 2.8s ease-in-out infinite;
+    transform-origin: left center;
+  }
+
+  .sm-roundbar {
+    display: flex;
+    justify-content: space-between;
+    color: $muted;
+    font-size: 0.92rem;
+  }
+
+  .sm-round {
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: $button;
+    color: $text;
+    font-weight: 700;
+  }
+
+  .sm-controls {
+    margin-top: 24px;
+    font-size: 0.9rem;
+  }
+
+  /* Категорії */
+  .sm-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+
+  .sm-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: $button;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+    }
+
+    .muted {
+      margin-left: auto;
+    }
+
+    &.sm-on {
+      border-color: $accent;
+      background: color.mix($accent, $button, 18%);
+    }
+
+    &.sm-adult.sm-on {
+      border-color: $dare;
+      background: color.mix($dare, $button, 22%);
+    }
+
+    &:has(input:focus-visible) {
+      outline: 3px solid $accent;
+    }
+
+    &:has(input:disabled) {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  .sm-category-emoji {
+    font-size: 1.3rem;
+  }
+
+  /* Картка з реченням */
+  .sm-sentence {
+    p {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+  }
+
+  .sm-flip {
+    margin: 14px 0;
+    padding: 26px 22px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, color.mix($fun, $card, 45%), $card 70%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: sm-flip 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+
+    p {
+      font-size: 1.6rem;
+    }
+  }
+
+  .sm-label {
+    margin-bottom: 6px;
+    color: $muted;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .sm-blank {
+    display: inline-block;
+    min-width: 4.5ch;
+    border-bottom: 3px dashed $accent;
+  }
+
+  .sm-filled {
+    min-width: 0;
+    padding: 0 8px;
+    border-bottom: 0;
+    border-radius: 8px;
+    background: $accent;
+    color: #2b1d00;
+    animation: sm-pop 0.35s ease;
+  }
+
+  .sm-answer-input {
+    margin-top: 12px;
+  }
+
+  /* Список відповідей */
+  .sm-answers {
+    margin: 14px 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin-bottom: 12px;
+      padding: 18px;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      background: $card;
+      animation: sm-slide 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+    }
+
+    .sm-winner {
+      border-color: $ok;
+      background: color.mix($ok, $card, 22%);
+      animation:
+        sm-slide 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both,
+        sm-pulse 1.4s ease-in-out 0.8s 2;
+    }
+  }
+
+  .sm-appear-late {
+    animation: sm-slide 0.4s ease both;
+  }
+
+  .sm-result-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    color: $muted;
+    font-weight: 600;
+  }
+
+  .sm-votes {
+    color: $text;
+  }
+
+  .sm-result-title {
+    animation: bounce-in 0.6s ease;
+  }
+
+  /* Голосування */
+  .sm-options {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .sm-option {
+    position: relative;
+    padding: 16px;
+    border: 3px solid transparent;
+    background: $button;
+    text-align: left;
+    font-weight: 400;
+    animation: sm-slide 0.4s ease both;
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
+
+    &.sm-selected {
+      border-color: $accent;
+      transform: scale(1.02);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+  .sm-own {
+    display: inline-block;
+    margin-top: 6px;
+    color: $muted;
+    font-size: 0.85rem;
+  }
+
+  .sm-trophy {
+    font-size: 5rem;
+    text-align: center;
+    animation: sm-trophy 1s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+  }
+
+  .sm-custom-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid $button;
+    }
+
+    span {
+      flex: 1;
+    }
+
+    button {
+      padding: 4px 12px;
+    }
+  }
+
+  code {
+    padding: 0 6px;
+    border-radius: 6px;
+    background: $button;
+  }
+}
+
+@keyframes sm-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  10% {
+    transform: rotate(-2deg) scale(1.03);
+  }
+  20% {
+    transform: rotate(2deg);
+  }
+  30% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes sm-flip {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateY(80deg) scale(0.8);
+  }
+}
+
+@keyframes sm-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes sm-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.95);
+  }
+}
+
+@keyframes sm-pulse {
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px rgba(47, 191, 132, 0.5);
+  }
+}
+
+@keyframes sm-trophy {
+  from {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+}

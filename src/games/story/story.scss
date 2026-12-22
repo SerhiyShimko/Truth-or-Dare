@@ -1,0 +1,276 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+
+.st {
+  .st-title {
+    font-size: 2.4rem;
+    background: linear-gradient(90deg, $truth, $fun, $dare);
+    background-clip: text;
+    color: transparent;
+    animation: st-float 3s ease-in-out infinite;
+  }
+
+  .st-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: $muted;
+    font-size: 0.9rem;
+  }
+
+  .st-round {
+    flex: none;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: $button;
+    color: $text;
+    font-weight: 700;
+  }
+
+  .st-controls {
+    flex-wrap: wrap;
+    margin-top: 24px;
+    font-size: 0.9rem;
+  }
+
+  /* Налаштування */
+  .st-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+
+  .st-category {
+    padding: 12px;
+    border: 2px solid transparent;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .st-picked {
+    border-color: $accent !important;
+    background: color.mix($accent, $button, 22%);
+  }
+
+  /* Початок історії */
+  .st-starter-card {
+    background: linear-gradient(135deg, color.mix($truth, $card, 40%), $card 75%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    animation: st-unfold 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+
+    p {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-style: italic;
+    }
+  }
+
+  .st-first {
+    text-align: center;
+
+    strong {
+      color: $accent;
+      font-size: 1.2rem;
+    }
+  }
+
+  /* Черга й таймер */
+  .st-order {
+    margin: 10px 0;
+
+    ol {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 0;
+      padding: 0 0 4px;
+      overflow-x: auto;
+      list-style: none;
+      scrollbar-width: none;
+    }
+
+    li {
+      flex: none;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: $button;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .st-done {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    .st-now {
+      background: $accent;
+      color: #2b1d00;
+      font-weight: 800;
+      transform: scale(1.08);
+    }
+  }
+
+  .st-progress {
+    height: 6px;
+    border-radius: 99px;
+    background: $button;
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: $ok;
+      transition: width 0.3s linear;
+    }
+  }
+
+  /* Текст історії */
+  .st-story {
+    p {
+      margin: 0 0 10px;
+      padding: 10px 14px;
+      border-left: 4px solid $fun;
+      border-radius: 4px 14px 14px 4px;
+      background: color.mix($fun, $card, 12%);
+    }
+
+    .st-starter {
+      border-left-color: $truth;
+      font-style: italic;
+      background: color.mix($truth, $card, 15%);
+    }
+
+    .st-best {
+      border-left-color: $ok;
+      background: color.mix($ok, $card, 25%);
+      font-weight: 700;
+    }
+  }
+
+  .st-appear {
+    animation: st-type 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+  }
+
+  .st-author {
+    display: block;
+    margin-top: 4px;
+    color: $muted;
+    font-size: 0.85rem;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .st-reading {
+    font-size: 1.1rem;
+  }
+
+  .st-write textarea {
+    margin-top: 6px;
+  }
+
+  .st-hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 0.88rem;
+  }
+
+  .st-error {
+    color: $dare;
+    font-weight: 700;
+  }
+
+  /* Голосування */
+  .st-options {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .st-option {
+    padding: 14px;
+    border: 3px solid transparent;
+    text-align: left;
+    font-weight: 400;
+    animation: st-type 0.4s ease both;
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+
+  .st-own {
+    display: block;
+    margin-top: 4px;
+    color: $muted;
+    font-size: 0.85rem;
+  }
+
+  /* Результати */
+  .st-result-title {
+    animation: bounce-in 0.6s ease;
+  }
+
+  .st-winner {
+    margin: 14px 0;
+    padding: 20px;
+    border: 2px solid $ok;
+    border-radius: 20px;
+    background: color.mix($ok, $card, 22%);
+    font-size: 1.3rem;
+    font-weight: 800;
+    animation:
+      bounce-in 0.7s ease both,
+      st-glow 1.6s ease-in-out 0.8s 2;
+
+    footer {
+      margin-top: 8px;
+      color: $muted;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  }
+
+  .st-trophy {
+    font-size: 5rem;
+    text-align: center;
+    animation: bounce-in 1s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+  }
+
+  .st-story-card summary {
+    cursor: pointer;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+}
+
+@keyframes st-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes st-unfold {
+  from {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-70deg);
+    transform-origin: top;
+  }
+}
+
+@keyframes st-type {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes st-glow {
+  50% {
+    box-shadow: 0 0 28px rgba(47, 191, 132, 0.55);
+  }
+}

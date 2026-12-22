@@ -1,10 +1,73 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { App } from './App';
 
 beforeEach(() => localStorage.clear());
 
-test('показує екран налаштувань гри', () => {
+test('з меню відкривається «Правда чи дія» і можна повернутися', async () => {
+  const user = userEvent.setup();
   render(<App />);
-  expect(screen.getByRole('heading', { level: 1, name: 'Правда чи дія' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Ігри для компанії' })).toBeInTheDocument();
+
+  await user.click(screen.getByRole('button', { name: /Правда чи дія/ }));
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Правда чи дія' }),
+  ).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Почати гру' })).toBeDisabled();
+
+  await user.click(screen.getByRole('button', { name: '← Меню' }));
+  expect(screen.getByRole('heading', { name: 'Ігри для компанії' })).toBeInTheDocument();
+});
+
+test('з меню відкривається «Смішнява»', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Смішнява/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Смішнява' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Почати гру' })).toBeDisabled();
+});
+
+test('з меню відкривається «Продовж історію»', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Продовж історію/ }));
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Продовж історію' }),
+  ).toBeInTheDocument();
+});
+
+test('з меню відкривається «Хто це сказав?»', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Хто це сказав/ }));
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Хто це сказав?' }),
+  ).toBeInTheDocument();
+});
+
+test('імена вводяться в меню один раз і є в кожній грі', async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<App />);
+  for (const name of ['Аня', 'Богдан', 'Віра']) {
+    await user.type(screen.getByPlaceholderText("Ім'я гравця"), `${name}{Enter}`);
+  }
+
+  await user.click(screen.getByRole('button', { name: /Смішнява/ }));
+  await screen.findByRole('heading', { level: 1, name: 'Смішнява' });
+  expect(screen.getByText('Віра')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Почати гру' })).toBeEnabled();
+
+  // Видалення в грі змінює спільний список.
+  await user.click(screen.getByRole('button', { name: 'Прибрати Віра' }));
+  await user.click(screen.getByRole('button', { name: '← Меню' }));
+  await user.click(screen.getByRole('button', { name: /Правда чи дія/ }));
+  await screen.findByRole('heading', { level: 1, name: 'Правда чи дія' });
+  expect(screen.getByText('Богдан')).toBeInTheDocument();
+  expect(screen.queryByText('Віра')).not.toBeInTheDocument();
+
+  // Після перезавантаження сторінки список на місці.
+  unmount();
+  render(<App />);
+  await screen.findByRole('heading', { level: 1, name: 'Правда чи дія' });
+  expect(screen.getByText('Аня')).toBeInTheDocument();
 });
