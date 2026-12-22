@@ -8,11 +8,14 @@ export function loadState<T>(key: string, fallback: T): T {
   }
 }
 
-export function saveState(key: string, value: unknown) {
+// Повертає false, якщо записати не вдалося (немає доступу або переповнено).
+export function saveState(key: string, value: unknown): boolean {
   try {
     if (value === null || value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
     // Сховище недоступне: стан не збережеться після оновлення сторінки.
+    return false;
   }
 }

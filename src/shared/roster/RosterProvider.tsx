@@ -19,7 +19,9 @@ function loadRoster(): string[] {
 export function RosterProvider({ children }: { children: ReactNode }) {
   const [names, setNames] = useState<string[]>(loadRoster);
 
-  useEffect(() => saveState(ROSTER_KEY, names), [names]);
+  useEffect(() => {
+    saveState(ROSTER_KEY, names);
+  }, [names]);
 
   const roster = {
     names,

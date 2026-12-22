@@ -32,7 +32,9 @@ export function useStory() {
   // Імена гравців беремо зі спільного списку, щоб не вводити їх у кожній грі.
   const state: State = { ...saved, names: roster.names };
 
-  useEffect(() => saveState(STORAGE_KEY, saved), [saved]);
+  useEffect(() => {
+    saveState(STORAGE_KEY, saved);
+  }, [saved]);
 
   const dispatch = (action: Action) => {
     if (action.type === 'addName') return roster.add(action.name);

@@ -18,7 +18,9 @@ function Shell() {
   const [gameId, setGameId] = useState<string | null>(() => loadState(ACTIVE_GAME_KEY, null));
   const game = games.find((g) => g.id === gameId);
 
-  useEffect(() => saveState(ACTIVE_GAME_KEY, game ? game.id : null), [game]);
+  useEffect(() => {
+    saveState(ACTIVE_GAME_KEY, game ? game.id : null);
+  }, [game]);
 
   if (!game) return <MainMenu onSelect={setGameId} />;
 

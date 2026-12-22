@@ -71,3 +71,12 @@ test('імена вводяться в меню один раз і є в кож�
   await screen.findByRole('heading', { level: 1, name: 'Правда чи дія' });
   expect(screen.getByText('Аня')).toBeInTheDocument();
 });
+
+test('з меню відкривається «Зіпсований телефон»', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Зіпсований телефон/ }));
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Зіпсований телефон' }),
+  ).toBeInTheDocument();
+});

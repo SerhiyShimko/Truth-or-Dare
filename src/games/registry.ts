@@ -35,4 +35,12 @@ export const games: GameInfo[] = [
     players: '3–20 гравців',
     component: lazy(() => import('./who-said/WhoSaidGame')),
   },
+  {
+    id: 'telephone',
+    title: 'Зіпсований телефон',
+    emoji: '📞',
+    description: 'Малюємо фразу, вгадуємо малюнок, малюємо вгадане — і дивимося, що з неї вийшло.',
+    players: '3–10 гравців',
+    component: lazy(() => import('./telephone/TelephoneGame')),
+  },
 ];
