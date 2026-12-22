@@ -10,6 +10,8 @@ beforeAll(async () => {
     import('./games/story/StoryGame'),
     import('./games/who-said/WhoSaidGame'),
     import('./games/telephone/TelephoneGame'),
+    import('./games/mafia/MafiaGame'),
+    import('./games/secret-words/SecretWordsGame'),
   ]);
 }, 30000);
 
@@ -90,4 +92,22 @@ test('з меню відкривається «Зіпсований телефо
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Зіпсований телефон' }),
   ).toBeInTheDocument();
+});
+
+test('з меню відкривається «Мафія»', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Мафія/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Мафія' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Далі: версія гри/ })).toBeDisabled();
+});
+
+test('з меню відкриваються «Підставні слова»', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Підставні слова/ }));
+  expect(
+    await screen.findByRole('heading', { level: 1, name: 'Підставні слова' }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Далі: сценарій шоу/ })).toBeDisabled();
 });

@@ -1,0 +1,891 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+
+$neon: #ff2e88;
+$cyan: #2ee6ff;
+$night: #0d0a1f;
+$mafia-red: #e0344f;
+$town: #3fc98a;
+$neutral: #ffb347;
+
+.mf {
+  position: relative;
+  isolation: isolate;
+
+  // Нічне місто позаду інтерфейсу
+  .mf-city {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 80% 8%, rgba(255, 255, 255, 0.12) 0 2px, transparent 3px),
+      radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.1) 0 1px, transparent 2px),
+      radial-gradient(circle at 60% 22%, rgba(255, 255, 255, 0.1) 0 1px, transparent 2px),
+      radial-gradient(circle at 40% 6%, rgba(255, 255, 255, 0.12) 0 1px, transparent 2px),
+      linear-gradient(180deg, $night 0%, #1d1240 55%, #331a4d 100%);
+    transition: filter 1.2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 34vh;
+      background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          #120c26 0 38px,
+          #160f2e 38px 64px,
+          #0f0a20 64px 90px,
+          #1a1133 90px 120px
+        );
+      clip-path: polygon(
+        0 40%,
+        6% 40%,
+        6% 20%,
+        12% 20%,
+        12% 52%,
+        18% 52%,
+        18% 10%,
+        25% 10%,
+        25% 45%,
+        31% 45%,
+        31% 28%,
+        38% 28%,
+        38% 60%,
+        44% 60%,
+        44% 15%,
+        50% 15%,
+        50% 38%,
+        57% 38%,
+        57% 25%,
+        63% 25%,
+        63% 55%,
+        70% 55%,
+        70% 18%,
+        77% 18%,
+        77% 42%,
+        84% 42%,
+        84% 30%,
+        91% 30%,
+        91% 50%,
+        100% 50%,
+        100% 100%,
+        0 100%
+      );
+    }
+  }
+
+  &.mf-is-day .mf-city {
+    filter: brightness(1.45) saturate(0.85) hue-rotate(-20deg);
+  }
+
+  .card {
+    background: color.change($card, $alpha: 0.88);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  // Заголовки
+  .mf-hero {
+    position: relative;
+    margin: 10px 0 6px;
+    text-align: center;
+  }
+
+  .mf-moon {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #fff7d6;
+    box-shadow:
+      inset -14px -6px 0 #e9dcae,
+      0 0 40px rgba(255, 247, 214, 0.55);
+    animation: mf-glow 4s ease-in-out infinite;
+  }
+
+  .mf-title {
+    margin: 0.15em 0 0;
+    font-size: 3.2rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow:
+      0 0 6px $neon,
+      0 0 18px $neon,
+      0 0 40px color.change($neon, $alpha: 0.6);
+    animation: mf-flicker 6s infinite;
+  }
+
+  .mf-title-small {
+    font-size: 2rem;
+    letter-spacing: 3px;
+  }
+
+  .mf-tagline {
+    margin: 0;
+    color: $cyan;
+    font-style: italic;
+    text-shadow: 0 0 10px color.change($cyan, $alpha: 0.5);
+  }
+
+  .mf-count {
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: $button;
+    font-size: 0.85rem;
+  }
+
+  .mf-count-ok {
+    background: color.mix($town, $card, 45%);
+  }
+
+  .mf-phase {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 12px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid color.change($neon, $alpha: 0.4);
+    box-shadow: 0 0 18px color.change($neon, $alpha: 0.25);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .mf-phase-day {
+    border-color: color.change($accent, $alpha: 0.5);
+    box-shadow: 0 0 18px color.change($accent, $alpha: 0.25);
+  }
+
+  .mf-phase-sub {
+    margin-left: auto;
+    color: $muted;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  // Режими
+  .mf-modes {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mf-mode {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    background: color.change($card, $alpha: 0.85);
+    text-align: left;
+    transition:
+      transform 0.15s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+
+    &.mf-mode-on {
+      border-color: $neon;
+      box-shadow: 0 0 22px color.change($neon, $alpha: 0.35);
+    }
+  }
+
+  .mf-mode-emoji {
+    grid-row: span 2;
+    font-size: 2.2rem;
+  }
+
+  .mf-mode-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .mf-mode-text {
+    color: $muted;
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+
+  .mf-preset-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-weight: 700;
+  }
+
+  .mf-role-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 14px;
+  }
+
+  .mf-chip {
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: $button;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  @each $f, $c in (town: $town, mafia: $mafia-red, neutral: $neutral) {
+    .mf-chip-#{$f} {
+      background: color.mix($c, $card, 30%);
+      border: 1px solid color.change($c, $alpha: 0.6);
+    }
+  }
+
+  .mf-manual h3 {
+    margin: 14px 0 4px;
+  }
+
+  .mf-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid $button;
+    font-size: 0.92rem;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      width: 36px;
+      padding: 6px 0;
+    }
+
+    b {
+      min-width: 2ch;
+      text-align: center;
+    }
+  }
+
+  .mf-balance {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border-left: 4px solid $town;
+    background: rgba(0, 0, 0, 0.25);
+
+    p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+    }
+  }
+
+  .mf-balance-town {
+    border-color: $truth;
+  }
+
+  .mf-balance-criminals {
+    border-color: $mafia-red;
+  }
+
+  .mf-details {
+    margin-top: 10px;
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+  }
+
+  // Картка ролі
+  .mf-role {
+    --c: #{$town};
+    display: flex;
+    gap: 16px;
+    margin: 14px 0;
+    padding: 20px;
+    border: 2px solid var(--c);
+    border-radius: 22px;
+    background:
+      radial-gradient(
+        circle at 0 0,
+        color-mix(in srgb, var(--c) 35%, transparent),
+        transparent 60%
+      ),
+      color.change($card, $alpha: 0.95);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--c) 40%, transparent);
+    animation: mf-card-in 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+
+    h2 {
+      margin: 2px 0 6px;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+  }
+
+  .mf-role-mafia {
+    --c: #{$mafia-red};
+  }
+
+  .mf-role-police {
+    --c: #{$cyan};
+  }
+
+  .mf-role-agent {
+    --c: #{$neutral};
+  }
+
+  .mf-role-compact {
+    padding: 14px 16px;
+
+    .mf-role-emoji {
+      font-size: 2.4rem;
+    }
+  }
+
+  .mf-role-emoji {
+    font-size: 3.6rem;
+    line-height: 1;
+  }
+
+  .mf-faction {
+    color: var(--c);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .mf-role-line {
+    color: $muted;
+    font-size: 0.9rem;
+  }
+
+  // Дії
+  .mf-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+
+    button {
+      flex: 1 0 auto;
+      min-width: 30%;
+      padding: 11px 12px;
+      border: 2px solid transparent;
+    }
+  }
+
+  .mf-picked {
+    border-color: $neon !important;
+    background: color.mix($neon, $button, 30%) !important;
+    box-shadow: 0 0 14px color.change($neon, $alpha: 0.35);
+  }
+
+  .mf-nominated {
+    border-color: $accent !important;
+    background: color.mix($accent, $button, 25%) !important;
+  }
+
+  .mf-action h3 {
+    margin: 0 0 6px;
+  }
+
+  .mf-action-off {
+    opacity: 0.7;
+  }
+
+  .mf-notes {
+    border-left: 4px solid $cyan;
+
+    p {
+      margin: 4px 0;
+    }
+  }
+
+  .mf-clan {
+    border-left: 4px solid $mafia-red;
+
+    h3 {
+      margin: 0 0 6px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+  }
+
+  .mf-dead {
+    opacity: 0.5;
+  }
+
+  .mf-result {
+    text-align: center;
+    animation: mf-card-in 0.5s ease;
+  }
+
+  .mf-result-line {
+    margin: 12px 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .mf-extras label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0;
+
+    input {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+  }
+
+  // Ранок
+  .mf-dawn {
+    position: relative;
+    height: 90px;
+    margin: 0 -16px 6px;
+    overflow: hidden;
+    background: linear-gradient(180deg, transparent, color.change(#ff9a5a, $alpha: 0.35));
+    animation: mf-dawn 2.4s ease both;
+  }
+
+  .mf-sun {
+    position: absolute;
+    left: 50%;
+    bottom: -40px;
+    width: 90px;
+    height: 90px;
+    margin-left: -45px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe08a, #ff9a5a);
+    box-shadow: 0 0 60px #ffb35a;
+    animation: mf-sunrise 2.4s ease-out both;
+  }
+
+  .mf-news p {
+    margin: 8px 0;
+  }
+
+  .mf-death {
+    font-size: 1.15rem;
+    animation: appear 0.6s ease both;
+  }
+
+  .mf-death-role {
+    color: $neon;
+    font-weight: 700;
+  }
+
+  .mf-calm {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .mf-event {
+    display: flex;
+    gap: 14px;
+    border: 1px dashed $accent;
+
+    h2 {
+      margin: 0 0 4px;
+    }
+  }
+
+  .mf-event-emoji {
+    font-size: 2.6rem;
+  }
+
+  .mf-hint {
+    color: $accent;
+    font-weight: 700;
+  }
+
+  .mf-hunter {
+    border: 2px solid $neutral;
+  }
+
+  // День
+  .mf-banner {
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: color.mix($accent, $card, 20%);
+    font-weight: 600;
+  }
+
+  .mf-toast {
+    border-left: 4px solid $accent;
+    font-weight: 700;
+  }
+
+  .mf-timeup {
+    color: $accent;
+    font-weight: 800;
+  }
+
+  .mf-grave ul,
+  .mf-roles-in-game ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .mf-grave li,
+  .mf-roles-in-game li {
+    margin: 6px 0;
+  }
+
+  .mf-roles-in-game summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  // Вирок
+  .mf-bars {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: minmax(70px, 30%) 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+    }
+  }
+
+  .mf-bar {
+    height: 12px;
+    border-radius: 99px;
+    background: $button;
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, $accent, $neon);
+      animation: mf-grow 0.9s ease both;
+    }
+  }
+
+  .mf-tally {
+    padding-left: 18px;
+  }
+
+  .mf-sentence {
+    text-align: center;
+  }
+
+  .mf-sentence-out {
+    border: 2px solid $mafia-red;
+    box-shadow: 0 0 30px color.change($mafia-red, $alpha: 0.35);
+    animation: mf-card-in 0.6s ease;
+  }
+
+  .mf-sentence-name {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 900;
+  }
+
+  // Фінал
+  .mf-winner {
+    margin: 10px 0;
+    text-align: center;
+
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      color: #fff;
+      text-shadow:
+        0 0 8px $neon,
+        0 0 24px $neon;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+  }
+
+  .mf-final {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px solid $button;
+    }
+  }
+
+  .mf-final-emoji {
+    font-size: 1.5rem;
+  }
+
+  .mf-final-name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mf-win {
+    background: color.change($accent, $alpha: 0.08);
+  }
+
+  .mf-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+  }
+
+  .mf-log {
+    padding-left: 18px;
+
+    li {
+      margin: 4px 0;
+    }
+  }
+
+  .mf-controls {
+    font-size: 0.9rem;
+  }
+
+  // Ведучий
+  .mf-narrator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 16px 18px;
+    border: 1px solid color.change($cyan, $alpha: 0.5);
+    border-radius: 18px;
+    background: color.change($night, $alpha: 0.75);
+    box-shadow: 0 0 22px color.change($cyan, $alpha: 0.2);
+    animation: appear 0.5s ease both;
+
+    p {
+      flex: 1;
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+  }
+
+  .mf-repeat {
+    flex: none;
+    padding: 8px 10px;
+  }
+
+  .mf-night-next {
+    margin-top: 18px;
+    padding: 18px;
+    font-size: 1.15rem;
+  }
+
+  .mf-result-bad {
+    border: 2px solid $mafia-red;
+    box-shadow: 0 0 26px color.change($mafia-red, $alpha: 0.35);
+  }
+
+  // Картки дії
+  .mf-action-card {
+    display: flex;
+    gap: 14px;
+    margin: 12px 0;
+    padding: 16px 18px;
+    border: 2px solid $accent;
+    border-radius: 18px;
+    background: linear-gradient(135deg, color.mix($accent, $card, 18%), $card);
+    animation: mf-card-in 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) 0.15s both;
+
+    h3 {
+      margin: 2px 0 4px;
+    }
+
+    p {
+      margin: 4px 0;
+    }
+  }
+
+  .mf-action-card-off {
+    border-color: $button;
+    background: $card;
+    opacity: 0.85;
+  }
+
+  .mf-action-card-emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  .mf-card-button {
+    width: 100%;
+    margin: 10px 0;
+    border: 1px dashed $accent;
+    background: transparent;
+    font-weight: 700;
+  }
+
+  .mf-card-play {
+    border: 1px solid $accent;
+
+    h3 {
+      margin: 0 0 6px;
+    }
+  }
+
+  .mf-card-chosen {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .mf-card-list {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+
+    label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid $button;
+      cursor: pointer;
+    }
+
+    input {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      margin-top: 2px;
+    }
+  }
+
+  .mf-card-off {
+    opacity: 0.5;
+  }
+
+  .mf-saved {
+    border: 2px solid $town;
+    box-shadow: 0 0 30px color.change($town, $alpha: 0.35);
+    animation: mf-card-in 0.6s ease;
+  }
+
+  // Голосування руками
+  .mf-counter {
+    margin: 10px 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid $button;
+    }
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      width: 42px;
+      padding: 8px 0;
+      font-size: 1.1rem;
+    }
+
+    b {
+      min-width: 2ch;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+  }
+
+  .mf-speaker {
+    margin: 10px 0;
+    text-align: center;
+  }
+}
+
+@keyframes mf-flicker {
+  0%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.4;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes mf-glow {
+  50% {
+    box-shadow:
+      inset -14px -6px 0 #e9dcae,
+      0 0 70px rgba(255, 247, 214, 0.75);
+  }
+}
+
+@keyframes mf-card-in {
+  from {
+    opacity: 0;
+    transform: rotateY(70deg) scale(0.9);
+  }
+}
+
+@keyframes mf-dawn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mf-sunrise {
+  from {
+    transform: translateY(60px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes mf-grow {
+  from {
+    width: 0;
+  }
+}

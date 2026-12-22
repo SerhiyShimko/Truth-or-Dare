@@ -43,4 +43,21 @@ export const games: GameInfo[] = [
     players: '3–10 гравців',
     component: lazy(() => import('./telephone/TelephoneGame')),
   },
+  {
+    id: 'mafia',
+    title: 'Мафія',
+    emoji: '🕴️',
+    description:
+      'Агент, мафіозі й полісмени: нічні вбивства, нарада й голосування. Ведучий — сам телефон.',
+    players: '6–21 гравець',
+    component: lazy(() => import('./mafia/MafiaGame')),
+  },
+  {
+    id: 'secret-words',
+    title: 'Підставні слова',
+    emoji: '🤫',
+    description: 'Командне комедійне шоу: ховайте секретні слова у виступах і викривайте чужі.',
+    players: '2–30 гравців, 2–5 команд',
+    component: lazy(() => import('./secret-words/SecretWordsGame')),
+  },
 ];

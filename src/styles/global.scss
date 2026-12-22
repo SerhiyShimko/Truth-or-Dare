@@ -215,6 +215,9 @@ textarea {
 }
 
 .topbar {
+  // Над фонами ігор, розтягнутими на весь екран (нічне місто в «Мафії»).
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
