@@ -232,6 +232,26 @@ textarea {
   }
 }
 
+// «Почати заново» праворуч у верхній панелі, підтвердження — спливаюча картка.
+.restart {
+  margin-left: auto;
+}
+
+.restart-confirm {
+  position: absolute;
+  top: 100%;
+  right: 16px;
+  left: 16px;
+  z-index: 2;
+  margin-top: 8px;
+  color: inherit;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  p {
+    margin-top: 0;
+  }
+}
+
 .menu-title {
   margin-top: 0.6em;
 }

@@ -111,3 +111,39 @@ test('з меню відкриваються «Підставні слова»',
   ).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /Далі: сценарій шоу/ })).toBeDisabled();
 });
+
+test('«Почати заново» у верхній панелі: лише під час гри й з підтвердженням', async () => {
+  localStorage.setItem('players', JSON.stringify(['Аня', 'Богдан']));
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Правда чи дія/ }));
+  await screen.findByRole('heading', { level: 1, name: 'Правда чи дія' });
+  // На екрані налаштувань перезапускати нічого.
+  expect(screen.queryByRole('button', { name: /Заново/ })).toBeNull();
+
+  await user.click(screen.getByRole('button', { name: 'Почати гру' }));
+  expect(screen.queryByRole('button', { name: 'Почати гру' })).toBeNull();
+
+  await user.click(screen.getByRole('button', { name: /Заново/ }));
+  await user.click(screen.getByRole('button', { name: 'Скасувати' }));
+  expect(screen.queryByRole('button', { name: 'Почати гру' })).toBeNull();
+
+  await user.click(screen.getByRole('button', { name: /Заново/ }));
+  await user.click(screen.getByRole('button', { name: 'Так, почати заново' }));
+  expect(screen.getByRole('button', { name: 'Почати гру' })).toBeEnabled();
+  expect(screen.queryByRole('button', { name: /Заново/ })).toBeNull();
+});
+
+test('«Почати заново» працює і в іграх на редукторі («Підставні слова»)', async () => {
+  localStorage.setItem('players', JSON.stringify(['Аня', 'Богдан']));
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole('button', { name: /Підставні слова/ }));
+  await user.click(await screen.findByRole('button', { name: /Далі: сценарій шоу/ }));
+  await user.click(screen.getByRole('button', { name: /Почати шоу/ }));
+  expect(screen.getByRole('button', { name: /Починаємо шоу/ })).toBeInTheDocument();
+
+  await user.click(screen.getByRole('button', { name: /Заново/ }));
+  await user.click(screen.getByRole('button', { name: 'Так, почати заново' }));
+  expect(screen.getByRole('button', { name: /Далі: сценарій шоу/ })).toBeEnabled();
+});

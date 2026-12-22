@@ -1,6 +1,8 @@
 import { Suspense, useEffect, useState } from 'react';
 import { games } from './games/registry';
 import { MainMenu } from './menu/MainMenu';
+import { RestartButton } from './shared/restart/RestartButton';
+import { RestartContext, type RestartHandler } from './shared/restart/restart';
 import { RosterProvider } from './shared/roster/RosterProvider';
 import { loadState, saveState } from './shared/utils/storage';
 
@@ -17,6 +19,9 @@ export function App() {
 function Shell() {
   const [gameId, setGameId] = useState<string | null>(() => loadState(ACTIVE_GAME_KEY, null));
   const game = games.find((g) => g.id === gameId);
+  const [restart, setRestart] = useState<RestartHandler>(null);
+  // Стабільна функція реєстрації, щоб ігри не перереєстровувались на кожному рендері.
+  const [register] = useState(() => (handler: RestartHandler) => setRestart(() => handler));
 
   useEffect(() => {
     saveState(ACTIVE_GAME_KEY, game ? game.id : null);
@@ -34,16 +39,19 @@ function Shell() {
         <span>
           {game.emoji} {game.title}
         </span>
+        <RestartButton key={game.id} handler={restart} />
       </nav>
-      <Suspense
-        fallback={
-          <main>
-            <p className="muted">Завантаження…</p>
-          </main>
-        }
-      >
-        <Game onExit={exit} />
-      </Suspense>
+      <RestartContext.Provider value={register}>
+        <Suspense
+          fallback={
+            <main>
+              <p className="muted">Завантаження…</p>
+            </main>
+          }
+        >
+          <Game onExit={exit} />
+        </Suspense>
+      </RestartContext.Provider>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { useRestart } from '../../shared/restart/restart';
 import type { GameProps } from '../types';
 import { CardScreen } from './screens/CardScreen';
 import { CustomScreen } from './screens/CustomScreen';
@@ -10,9 +11,13 @@ import { WriteScreen } from './screens/WriteScreen';
 import { useSmishniava } from './useSmishniava';
 import './smishniava.scss';
 
+// Екрани до початку гри — там кнопки «Почати заново» немає.
+const BEFORE_START: string[] = ['setup', 'custom'];
+
 export default function SmishniavaGame({ onExit }: GameProps) {
   const game = useSmishniava();
   const { phase } = game.state;
+  useRestart(!BEFORE_START.includes(phase), () => game.dispatch({ type: 'reset' }));
 
   return (
     <main className="sm" aria-live="polite">

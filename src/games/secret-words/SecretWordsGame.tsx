@@ -1,3 +1,4 @@
+import { useRestart } from '../../shared/restart/restart';
 import type { GameProps } from '../types';
 import { BonusScreen } from './screens/BonusScreen';
 import { FinalScreen } from './screens/FinalScreen';
@@ -10,9 +11,13 @@ import { SetupScreen } from './screens/SetupScreen';
 import { useSecretWords } from './useSecretWords';
 import './secret-words.scss';
 
+// Екрани до початку гри — там кнопки «Почати заново» немає.
+const BEFORE_START: string[] = ['setup', 'settings'];
+
 export default function SecretWordsGame({ onExit }: GameProps) {
   const game = useSecretWords();
   const { phase, segIndex, step, sub, roundIndex } = game.state;
+  useRestart(!BEFORE_START.includes(phase), () => game.dispatch({ type: 'reset' }));
   return (
     <main className="sw" aria-live="polite">
       {phase === 'setup' && <SetupScreen game={game} />}

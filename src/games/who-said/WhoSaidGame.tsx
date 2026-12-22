@@ -1,3 +1,4 @@
+import { useRestart } from '../../shared/restart/restart';
 import type { GameProps } from '../types';
 import { EndScreen } from './screens/EndScreen';
 import { GuessScreen } from './screens/GuessScreen';
@@ -10,9 +11,13 @@ import { WriteScreen } from './screens/WriteScreen';
 import { useWhoSaid } from './useWhoSaid';
 import './who-said.scss';
 
+// Екрани до початку гри — там кнопки «Почати заново» немає.
+const BEFORE_START: string[] = ['setup', 'topics'];
+
 export default function WhoSaidGame({ onExit }: GameProps) {
   const game = useWhoSaid();
   const { phase } = game.state;
+  useRestart(!BEFORE_START.includes(phase), () => game.dispatch({ type: 'reset' }));
 
   return (
     <main className="ws" aria-live="polite">

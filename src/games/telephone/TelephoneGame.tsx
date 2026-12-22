@@ -1,3 +1,4 @@
+import { useRestart } from '../../shared/restart/restart';
 import type { GameProps } from '../types';
 import { EndScreen } from './screens/EndScreen';
 import { GalleryScreen } from './screens/GalleryScreen';
@@ -11,9 +12,13 @@ import { VoteScreen } from './screens/VoteScreen';
 import { useTelephone } from './useTelephone';
 import './telephone.scss';
 
+// Екрани до початку гри — там кнопки «Почати заново» немає.
+const BEFORE_START: string[] = ['setup', 'settings', 'gallery'];
+
 export default function TelephoneGame({ onExit }: GameProps) {
   const game = useTelephone();
   const { phase } = game.state;
+  useRestart(!BEFORE_START.includes(phase), () => game.dispatch({ type: 'reset' }));
 
   return (
     <main className="tp" aria-live="polite">

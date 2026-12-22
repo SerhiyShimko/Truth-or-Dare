@@ -1,3 +1,4 @@
+import { useRestart } from '../../shared/restart/restart';
 import type { GameProps } from '../types';
 import { DayScreen } from './screens/DayScreen';
 import { DealScreen } from './screens/DealScreen';
@@ -14,11 +15,15 @@ import { VoteScreen } from './screens/VoteScreen';
 import { useMafia } from './useMafia';
 import './mafia.scss';
 
+// Екрани до початку гри — там кнопки «Почати заново» немає.
+const BEFORE_START: string[] = ['setup', 'settings'];
+
 const NIGHT = new Set(['setup', 'settings', 'deal', 'start', 'night', 'dusk']);
 
 export default function MafiaGame({ onExit }: GameProps) {
   const game = useMafia();
   const { phase, queue, secret } = game.state;
+  useRestart(!BEFORE_START.includes(phase), () => game.dispatch({ type: 'reset' }));
   const overlay = phase !== 'end' && (secret || queue.length > 0);
 
   return (

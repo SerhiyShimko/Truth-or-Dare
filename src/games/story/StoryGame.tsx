@@ -1,3 +1,4 @@
+import { useRestart } from '../../shared/restart/restart';
 import type { GameProps } from '../types';
 import { EndScreen } from './screens/EndScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
@@ -10,9 +11,13 @@ import { WriteScreen } from './screens/WriteScreen';
 import { useStory } from './useStory';
 import './story.scss';
 
+// Екрани до початку гри — там кнопки «Почати заново» немає.
+const BEFORE_START: string[] = ['setup', 'settings'];
+
 export default function StoryGame({ onExit }: GameProps) {
   const game = useStory();
   const { phase } = game.state;
+  useRestart(!BEFORE_START.includes(phase), () => game.dispatch({ type: 'reset' }));
 
   return (
     <main className="st" aria-live="polite">
