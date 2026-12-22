@@ -3,6 +3,8 @@ export type CardType = 'truth' | 'dare';
 export interface Pack {
   id: string;
   name: string;
+  emoji: string;
+  tagline: string;
   truth: string[];
   dare: string[];
 }

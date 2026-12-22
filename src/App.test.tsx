@@ -2,6 +2,17 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 
+// Прогріваємо ліниві модулі ігор, щоб перший відкритий екран не впирався в тайм-аут.
+beforeAll(async () => {
+  await Promise.all([
+    import('./games/truth-or-dare/TruthOrDareGame'),
+    import('./games/smishniava/SmishniavaGame'),
+    import('./games/story/StoryGame'),
+    import('./games/who-said/WhoSaidGame'),
+    import('./games/telephone/TelephoneGame'),
+  ]);
+}, 30000);
+
 beforeEach(() => localStorage.clear());
 
 test('з меню відкривається «Правда чи дія» і можна повернутися', async () => {
